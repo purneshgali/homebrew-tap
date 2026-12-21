@@ -1,8 +1,8 @@
 class MacosSpaceRestore < Formula
   desc "Restore window layouts across macOS desktops"
   homepage "https://github.com/purneshgali/macos-space-restore"
-  url "https://github.com/purneshgali/macos-space-restore/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "f4810ec2d5a17da036159c03fef957752a4632762937dce30ad5d4242bb8fd79"
+  url "https://github.com/purneshgali/macos-space-restore/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "4ff3ab5d7af8788afdd5b96f48a2858850bc09961baf1c679fe25d81099e4e2f"
   license "MIT"
 
   depends_on :macos
