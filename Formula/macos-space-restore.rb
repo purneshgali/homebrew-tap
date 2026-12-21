@@ -9,7 +9,8 @@ class MacosSpaceRestore < Formula
 
   def install
     system "./scripts/build.sh"
-    libexec.install ".build", "scripts"
+    libexec.install ".build"
+    (libexec/"scripts").install "scripts/setup.sh"
     (bin/"macos-space-restore").write <<~SH
       #!/bin/sh
       if [ "$1" = preview ]; then
@@ -22,7 +23,9 @@ class MacosSpaceRestore < Formula
   def caveats
     <<~EOS
       Run macos-space-restore preview to count windows without moving them.
-      Run macos-space-restore install to copy the app to ~/Applications.
+      First install: macos-space-restore install
+      After upgrading from Homebrew, run macos-space-restore upgrade to
+      replace the app in ~/Applications. A running helper will restart.
       Setup, Accessibility, upgrades and removal:
         https://github.com/purneshgali/macos-space-restore#install-with-homebrew
     EOS
