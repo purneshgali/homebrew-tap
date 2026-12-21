@@ -10,7 +10,7 @@ class MacosSpaceRestore < Formula
   def install
     system "./scripts/build.sh"
     libexec.install ".build"
-    (libexec/"scripts").install "scripts/setup.sh"
+    (libexec/"scripts").install Dir["scripts/setup.sh", "scripts/sign.py"]
     (bin/"macos-space-restore").write <<~SH
       #!/bin/sh
       if [ "$1" = preview ]; then
@@ -26,6 +26,8 @@ class MacosSpaceRestore < Formula
       First install: macos-space-restore install
       After upgrading from Homebrew, run macos-space-restore upgrade to
       replace the app in ~/Applications. A running helper will restart.
+      From 0.3.0, installation and upgrades reuse a local Keychain identity.
+      The first migration may require one more Accessibility approval.
       Setup, Accessibility, upgrades and removal:
         https://github.com/purneshgali/macos-space-restore#install-with-homebrew
     EOS
