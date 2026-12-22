@@ -28,6 +28,8 @@ class MacosSpaceRestore < Formula
       replace the app in ~/Applications. A running helper will restart.
       From 0.3.0, installation and upgrades reuse a local Keychain identity.
       The first migration may require one more Accessibility approval.
+      Separate laptop and external layouts (one active display at a time):
+        https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#separate-layouts
       Setup, Accessibility, upgrades and removal:
         https://github.com/purneshgali/macos-space-restore#install-with-homebrew
     EOS
@@ -35,6 +37,8 @@ class MacosSpaceRestore < Formula
 
   test do
     system libexec/".build/Space Restore.app/Contents/MacOS/SpaceRestore", "--test"
-    assert_match "Choose install", shell_output(bin/"macos-space-restore", 2)
+    usage = shell_output(bin/"macos-space-restore", 2)
+    assert_match "Choose install", usage
+    assert_match "capture-display", usage
   end
 end
