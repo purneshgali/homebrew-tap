@@ -14,6 +14,10 @@ Homebrew builds from source. Preview counts windows without moving them.
 
 Ask your agent to [set up separate layouts](https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#separate-layouts). Keep the original layout as the default. With the helper stopped and only the target screen active, arrange your windows and run `macos-space-restore capture-display`. Run `macos-space-restore check` and resume the helper if it was running. All external monitors share one layout.
 
+## Optional Raycast shortcuts
+
+If Raycast is installed, your agent will offer to [set up three shortcuts](https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#optional-raycast-shortcuts). Homebrew includes the scripts in `$(brew --prefix macos-space-restore)/libexec/scripts/raycast`. You choose whether to enable them.
+
 ## Upgrade
 
 ```sh
