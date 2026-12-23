@@ -16,7 +16,9 @@ Ask your agent to [set up separate layouts](https://github.com/purneshgali/macos
 
 ## Optional Raycast shortcuts
 
-If Raycast is installed, your agent will offer to [set up three shortcuts](https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#optional-raycast-shortcuts). Homebrew includes the scripts in `$(brew --prefix macos-space-restore)/libexec/scripts/raycast`. You choose whether to enable them.
+If Raycast is installed, your agent will offer to [set up six shortcuts](https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#optional-raycast-shortcuts). Homebrew includes the scripts in `$(brew --prefix macos-space-restore)/libexec/scripts/raycast`. You choose whether to enable them.
+
+Ask your agent to [pin individual Chrome or Brave windows](https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#browser-pins) with or without Raycast. With the suggested shortcuts, focus a regular, unnamed window on its intended desktop. Press **⌃⌥⌘W** to pin it, **⌃⌥⌘U** to unpin it or **⌃⌥⌘L** to list pins.
 
 ## Upgrade
 

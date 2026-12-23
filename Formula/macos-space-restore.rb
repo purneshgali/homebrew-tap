@@ -30,6 +30,8 @@ class MacosSpaceRestore < Formula
       The first migration may require one more Accessibility approval.
       Separate laptop and external layouts (one active display at a time):
         https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#separate-layouts
+      Pin individual Chrome or Brave windows to desktops:
+        https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#browser-pins
       Optional Raycast scripts are in #{opt_prefix}/libexec/scripts/raycast
         https://github.com/purneshgali/macos-space-restore/blob/main/SETUP-FOR-AGENTS.md#optional-raycast-shortcuts
       Setup, Accessibility, upgrades and removal:
@@ -42,7 +44,8 @@ class MacosSpaceRestore < Formula
     usage = shell_output(bin/"macos-space-restore", 2)
     assert_match "Choose install", usage
     assert_match "capture-display", usage
-    %w[check restore toggle].each do |action|
+    assert_match "pin, unpin, pins, forget-pin", usage
+    %w[check restore toggle pin unpin pins].each do |action|
       script = libexec/"scripts/raycast/space-#{action}.sh"
       assert_predicate script, :executable?
       system "/bin/zsh", "-n", script
